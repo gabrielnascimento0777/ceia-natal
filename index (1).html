@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082a1f">
+<title>Ceia de Natal 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Figtree:wght@400;500;600;700&family=Gloock&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --pine-deep:#071f17; --pine:#0e3b2c; --pine-2:#1d6148;
+    --paper:#fdfdfb; --soft:#f2f4ee; --line:#e3e6dd; --ink:#17231d; --muted:#5b6a61;
+    --cran:#a1172b; --cran-2:#7a1020; --cran-3:#5c0b18; --cran-tint:#fbeaec;
+    --gold:#e3b24c; --gold-2:#f3d894;
+    --r-s:10px; --r-m:16px;
+    --display:'Gloock','Georgia','Times New Roman',serif;
+    --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --hand:'Caveat','Bradley Hand',cursive;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{
+    margin:0;color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.55;
+    font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(1100px 520px at 50% -8%,#14563f 0%,transparent 70%),var(--pine-deep);
+    min-height:100vh;
+  }
+  body.noscroll{overflow:hidden}
+  [hidden]{display:none !important}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#2b1a00;padding:8px 14px;border-radius:8px;z-index:60}
+  .skip:focus{left:8px}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  /* Cabeçalho */
+  .hero{text-align:center;color:#fff;padding:0 16px 28px}
+  .garland{display:block;width:100%;height:88px}
+  .hero h1{margin:4px 0 10px;font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,9vw,4.8rem);line-height:1.02;letter-spacing:-.015em}
+  .hero p{margin:0 auto;color:var(--gold-2);font-size:1.1rem}
+
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(7,31,23,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.1)}
+  .topbar ul{max-width:880px;margin:0 auto;padding:0 16px;list-style:none;display:flex;gap:4px;justify-content:center}
+  .topbar a{display:block;color:#d9e6df;text-decoration:none;font-weight:600;font-size:.95rem;padding:14px 18px;border-bottom:2px solid transparent}
+  .topbar a:hover{color:#fff;border-bottom-color:var(--gold)}
+
+  .wrap{max-width:880px;margin:0 auto;padding:40px 16px 56px}
+  .sheet{
+    position:relative;border-radius:var(--r-m);padding:clamp(20px,4.5vw,40px);margin-bottom:40px;background:var(--paper);
+    border-top:4px solid var(--gold);
+    box-shadow:0 1px 0 rgba(255,255,255,.04),0 24px 60px rgba(0,0,0,.4);
+  }
+  .head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+  .sheet h2{margin:0 0 4px;font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,4.6vw,2.3rem);line-height:1.12;color:var(--cran)}
+  .lead{margin:0;color:var(--muted);max-width:56ch}
+  .pill{flex:none;font-weight:700;font-size:.95rem;color:var(--cran-2);background:var(--cran-tint);border-radius:999px;padding:6px 14px;margin-top:6px}
+
+  /* Cardápio */
+  .progress{margin:0 0 4px}
+  .bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--cran);border-radius:99px;transition:width .5s ease}
+  .progress p{margin:10px 0 0;font-size:.95rem;font-weight:600}
+  .filter{display:flex;align-items:center;gap:10px;margin:12px 0 0;color:var(--muted);font-size:.95rem;cursor:pointer;width:fit-content}
+  .filter input{width:18px;height:18px;accent-color:var(--cran)}
+  .group{margin-top:28px}
+  .group h3{margin:0;font-family:var(--display);font-weight:400;font-size:1.3rem;color:var(--pine);display:flex;align-items:center;gap:14px;padding-bottom:8px}
+  .group h3::after{content:"";flex:1;height:1px;background:var(--line)}
+  .row{display:grid;grid-template-columns:1fr minmax(170px,250px);align-items:center;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+  .group h3 + .row{border-top:0}
+  .dish{font-weight:500;line-height:1.35}
+  .dots{display:none}
+  .who{position:relative;display:block;width:100%}
+  .who input{
+    width:100%;height:42px;font:inherit;color:var(--ink);background:var(--soft);border:1.5px solid transparent;border-radius:var(--r-s);padding:0 38px 0 12px;
+    transition:border-color .15s,background .15s,box-shadow .15s;
+  }
+  .who input::placeholder{color:#7d8b83}
+  .who input:hover{border-color:#cfd5c8}
+  .who input:focus{outline:none;background:#fff;border-color:var(--cran);box-shadow:0 0 0 4px rgba(161,23,43,.14)}
+  .seal{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--cran);color:#fff;font-size:.75rem;line-height:1;display:none;align-items:center;justify-content:center;pointer-events:none}
+  .row.taken .who input{background:var(--cran-tint);color:var(--cran-2);font-weight:700}
+  .row.taken .seal{display:inline-flex}
+  .row.hide{display:none}
+  .note{font-size:.9rem;color:var(--muted);margin:24px 0 0;max-width:64ch}
+  .small-actions{margin-top:10px}
+
+  .btn{
+    font:inherit;font-weight:700;cursor:pointer;border:1.5px solid transparent;border-radius:var(--r-s);padding:0 20px;height:44px;
+    background:var(--gold);color:#2b1a00;transition:background .15s,transform .1s,border-color .15s;
+  }
+  .btn:hover{background:var(--gold-2)}
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{background:rgba(255,255,255,.1);color:rgba(255,255,255,.5);cursor:not-allowed;transform:none}
+  .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  .btn.link{background:transparent;color:var(--muted);text-decoration:underline;padding:0;height:auto;font-weight:600;font-size:.9rem}
+  .btn.link:hover{color:var(--cran)}
+
+  /* Amigo oculto */
+  .sheet.red{background:linear-gradient(180deg,var(--cran-2),var(--cran-3));color:#fff}
+  .sheet.red h2{color:#fff}
+  .sheet.red .lead{color:#f3cfd2}
+  .step{display:grid;grid-template-columns:40px 1fr;gap:0 16px;padding:24px 0;border-top:1px solid rgba(255,255,255,.18)}
+  .step.first{border-top:0;padding-top:4px}
+  .num{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .step h3{margin:6px 0 4px;font-size:1.15rem;line-height:1.3}
+  .step p{margin:0 0 14px;color:#f3cfd2}
+  .add{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
+  .add input,.add select{font:inherit;height:44px;padding:0 12px;border-radius:var(--r-s);border:1.5px solid transparent;background:#fff8f6;color:var(--ink);width:100%}
+  .add input:focus,.add select:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 4px rgba(227,178,76,.25)}
+  .msg{min-height:1.4em;margin:10px 0 0 !important;color:var(--gold-2) !important;font-weight:600;font-size:.95rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 5px 5px 14px;font-weight:500}
+  .chip small{opacity:.75;font-size:.82rem}
+  .chip button{border:0;background:rgba(255,255,255,.18);color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:1rem;line-height:1}
+  .chip button:hover{background:rgba(255,255,255,.35)}
+  .count{font-weight:700;color:var(--gold-2);margin:12px 0 0;font-size:.95rem}
+  .opt{display:flex;gap:10px;align-items:flex-start;margin-top:12px;cursor:pointer;color:#fbe3e5;font-size:.95rem}
+  .opt input{width:18px;height:18px;margin-top:3px;accent-color:var(--gold)}
+  .res{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0;border-top:1px solid rgba(255,255,255,.16)}
+  .res:first-child{border-top:0;padding-top:0}
+  .res b{font-family:var(--display);font-weight:400;font-size:1.2rem;flex:1 1 130px}
+  .res .btn{height:38px;padding:0 14px;font-size:.92rem}
+  .sheet.red .note{color:#f3cfd2}
+
+  /* Presente */
+  .stage{position:fixed;inset:0;z-index:50;overflow:auto;background:radial-gradient(900px 500px at 50% 0%,#14563f 0%,transparent 70%),var(--pine-deep);color:#fff;text-align:center;padding:0 16px 40px}
+  .stage h2{margin:24px 0 6px;font-family:var(--display);font-weight:400;font-size:clamp(2rem,7vw,3.2rem)}
+  .stage p{margin:0 auto;max-width:34ch;color:var(--gold-2)}
+  .gift{position:relative;display:block;width:230px;height:250px;margin:26px auto 0;background:none;border:0;cursor:pointer;padding:0}
+  .gift .body{position:absolute;left:18px;right:18px;bottom:0;height:140px;background:var(--cran);border-radius:6px 6px 12px 12px;box-shadow:inset 0 -14px 0 rgba(0,0,0,.14)}
+  .gift .body::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:32px;margin-left:-16px;background:var(--gold)}
+  .gift .lid{position:absolute;left:6px;right:6px;bottom:132px;height:54px;background:var(--cran-2);border-radius:8px;transition:transform .75s cubic-bezier(.2,.9,.25,1.2);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+  .gift .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:32px;margin-left:-16px;background:var(--gold-2)}
+  .gift .bow{position:absolute;top:-30px;width:46px;height:38px;border:9px solid var(--gold-2);border-radius:60%}
+  .gift .bow.l{left:calc(50% - 50px);transform:rotate(-24deg)}
+  .gift .bow.r{left:calc(50% + 4px);transform:rotate(24deg)}
+  .gift.open .lid{transform:translate(62px,-46px) rotate(17deg)}
+  .gift:not(.open):hover .lid{transform:translateY(-6px)}
+  .confete{position:absolute;left:50%;top:40%;width:10px;height:14px;border-radius:2px;opacity:0;pointer-events:none;animation:voa 1.2s ease-out forwards}
+  @keyframes voa{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+  .reveal{margin:18px auto 0}
+  .tag{position:relative;display:inline-block;min-width:240px;max-width:92vw;padding:24px 34px 20px;color:var(--ink);background:#fffdf3;border-radius:6px 22px 6px 22px;transform:rotate(-2deg);box-shadow:0 14px 30px rgba(0,0,0,.4);animation:pousa .6s cubic-bezier(.2,.9,.3,1.3) both}
+  .tag::before{content:"";position:absolute;left:50%;top:-14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--pine-deep);border:3px solid var(--gold)}
+  .tag span{display:block;color:var(--muted);font-size:.95rem}
+  .tag strong{display:block;font-family:var(--hand);font-size:clamp(2.6rem,11vw,4rem);line-height:1.05;color:var(--cran);font-weight:700}
+  @keyframes pousa{from{opacity:0;transform:translateY(-30px) rotate(-8deg) scale(.8)}to{opacity:1;transform:translateY(0) rotate(-2deg) scale(1)}}
+  .stage .actions{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+  footer{text-align:center;color:var(--gold-2);padding:0 16px 40px;font-size:.95rem}
+
+  @media (max-width:640px){
+    .wrap{padding-top:28px}
+    .head{flex-direction:column;gap:8px}
+    .pill{margin-top:0}
+    .row{grid-template-columns:1fr;gap:6px;padding:12px 0}
+    .add{grid-template-columns:1fr}
+    .add .btn{width:100%}
+    .step{grid-template-columns:32px 1fr;gap:0 12px}
+    .num{width:30px;height:30px;font-size:.9rem}
+    .topbar a{padding:12px 14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .bar i,.gift .lid,.btn,.who input{transition:none}
+    .tag{animation:none}
+    .confete{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#cardapio">Ir para o cardápio</a>
+
+<header class="hero">
+  <svg class="garland" id="garland" viewBox="0 0 1200 92" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <h1>Ceia de Natal</h1>
+  <p>Onze pessoas, três casas, uma mesa.</p>
+</header>
+<nav class="topbar" aria-label="Seções">
+  <ul>
+    <li><a href="#cardapio">Quem leva o quê</a></li>
+    <li><a href="#amigo">Amigo oculto</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+  <section class="sheet" id="cardapio" aria-labelledby="t-cardapio">
+    <div class="head">
+      <div>
+        <h2 id="t-cardapio">Quem leva o quê</h2>
+        <p class="lead">Escreva seu nome ao lado do prato que você vai levar.</p>
+      </div>
+      <span class="pill" id="pillCont" aria-hidden="true"></span>
+    </div>
+
+    <div class="progress">
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra"><i id="barraPreench"></i></div>
+      <p id="textoProgresso" aria-live="polite"></p>
+    </div>
+    <label class="filter"><input type="checkbox" id="soLivres"> Mostrar só o que ainda está livre</label>
+
+    <div id="lista"></div>
+
+    <p class="note">As escolhas ficam salvas neste aparelho. Para todo mundo ver a mesma lista, use a tabela do documento compartilhado.</p>
+    <div class="small-actions"><button class="btn link" id="limparPratos" type="button">Apagar as escolhas deste aparelho</button></div>
+  </section>
+
+  <section class="sheet red" id="amigo" aria-labelledby="t-amigo">
+    <div class="head">
+      <div>
+        <h2 id="t-amigo">Amigo oculto</h2>
+        <p class="lead">Cadastre quem participa, sorteie e mande para cada pessoa um link só dela.</p>
+      </div>
+    </div>
+
+    <div class="step first">
+      <div class="num" aria-hidden="true">1</div>
+      <div>
+        <h3>Quem participa</h3>
+        <p>Adicione os nomes. Se quiser, indique a casa de cada um para ninguém tirar alguém da própria casa.</p>
+        <form class="add" id="formAdd" autocomplete="off">
+          <input id="novoNome" type="text" placeholder="Nome" aria-label="Nome de quem participa" maxlength="30">
+          <select id="novaCasa" aria-label="Casa"></select>
+          <button class="btn" type="submit">Adicionar</button>
+        </form>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        <ul class="chips" id="chips"></ul>
+        <p class="count" id="contagem"></p>
+        <label class="opt"><input type="checkbox" id="evitar" checked> <span>Não deixar ninguém tirar alguém da mesma casa</span></label>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num" aria-hidden="true">2</div>
+      <div>
+        <h3>Sortear</h3>
+        <p>O sorteio nunca deixa alguém tirar a si mesmo. Precisa de pelo menos 3 pessoas.</p>
+        <button class="btn" id="btnSortear" type="button" disabled>Sortear agora</button>
+      </div>
+    </div>
+
+    <div class="step" id="passo3" hidden>
+      <div class="num" aria-hidden="true">3</div>
+      <div>
+        <h3>Entregar o resultado</h3>
+        <p>Cada pessoa abre o próprio presente. Mande o link pelo WhatsApp, ou passe o celular e toque em "Abrir aqui".</p>
+        <div id="resultados"></div>
+        <p class="note">O link guarda o resultado dentro dele e funciona em qualquer celular, sem cadastro. Ele esconde o nome, mas quem sabe mexer em código consegue ler, então vale só para a família.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Feliz Natal para todos.</footer>
+
+<!-- Presente -->
+<section class="stage" id="stage" hidden aria-labelledby="stageTitulo">
+  <svg class="garland" id="garland2" viewBox="0 0 1200 92" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <h2 id="stageTitulo">Oi, <span id="stageNome"></span></h2>
+  <p id="stageDica">Toque no presente para ver quem você tirou.</p>
+  <button class="gift" id="gift" type="button" aria-label="Abrir o presente">
+    <span class="body"></span>
+    <span class="lid"><i class="bow l"></i><i class="bow r"></i></span>
+  </button>
+  <div class="reveal" id="reveal" hidden>
+    <div class="tag"><span>Você tirou</span><strong id="amigoNome"></strong></div>
+    <p style="margin-top:22px">Guarde segredo até a ceia.</p>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="fechar" type="button">Fechar</button>
+  </div>
+</section>
+
+<script>
+const PRATOS = [
+  ["Pratos salgados", ["Peru ou chester (cerca de 5 kg)","Lombo ou pernil assado (cerca de 3 kg)","Carne assada (cerca de 2 kg)","Lasanha (1 forma grande)","Arroz (1 kg)","Farofa","Maionese","Salpicão","Macarronese","Salada verde e tomate","Bolinho de bacalhau (cerca de 30 unidades)","Salada de bacalhau","Bacalhoada"]],
+  ["Sobremesas", ["Rabanada","Pudim ou torta de sobremesa","Panetone (2 unidades)","Frutas: ameixa, pêssego, figo, cereja e tâmara","Sobremesa zero açúcar e baixo carboidrato","Frutas secas e castanhas"]],
+  ["Bebidas", ["Refrigerante","Refrigerante zero","Suco"]]
+];
+const CASAS = { "":"Sem casa", g:"Casa do Gabriel", i:"Casa do irmão", s:"Casa da irmã" };
+
+const $ = s => document.querySelector(s);
+function ler(k, p){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : p; } catch(e){ return p; } }
+function gravar(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+/* Guirlanda de luzinhas */
+function guirlanda(svg){
+  const NS = "http://www.w3.org/2000/svg", cores = ["#a1172b","#e3b24c","#2f9e6f","#f3d894"];
+  let d = "M0,10";
+  for (let k = 0; k < 4; k++) d += " Q" + (k*300+150) + ",92 " + (k*300+300) + ",10";
+  const fio = document.createElementNS(NS,"path");
+  fio.setAttribute("d", d); fio.setAttribute("fill","none"); fio.setAttribute("stroke","#0b3a2a"); fio.setAttribute("stroke-width","3");
+  svg.appendChild(fio);
+  let c = 0;
+  for (let k = 0; k < 4; k++) for (const t of [0.14,0.38,0.62,0.86]) {
+    const x = k*300 + 300*t, y = (1-t)*(1-t)*10 + 2*(1-t)*t*92 + t*t*10;
+    const cap = document.createElementNS(NS,"rect");
+    cap.setAttribute("x", x-3); cap.setAttribute("y", y-2); cap.setAttribute("width", 6); cap.setAttribute("height", 7); cap.setAttribute("fill","#0b3a2a");
+    const b = document.createElementNS(NS,"ellipse");
+    b.setAttribute("cx", x); b.setAttribute("cy", y+13); b.setAttribute("rx", 7); b.setAttribute("ry", 10); b.setAttribute("fill", cores[c++ % cores.length]);
+    svg.appendChild(cap); svg.appendChild(b);
+  }
+}
+guirlanda($("#garland")); guirlanda($("#garland2"));
+
+/* Cardápio */
+let escolhas = ler("ceia_escolhas", {});
+function desenharCardapio(){
+  const lista = $("#lista"); lista.innerHTML = "";
+  let total = 0;
+  PRATOS.forEach(([grupo, itens]) => {
+    const g = document.createElement("div"); g.className = "group";
+    const h = document.createElement("h3"); h.textContent = grupo; g.appendChild(h);
+    itens.forEach(p => {
+      total++;
+      const row = document.createElement("div");
+      row.className = "row" + (escolhas[p] ? " taken" : "");
+      const dish = document.createElement("span"); dish.className = "dish"; dish.textContent = p;
+      const dots = document.createElement("span"); dots.className = "dots"; dots.setAttribute("aria-hidden","true");
+      const who = document.createElement("span"); who.className = "who";
+      const inp = document.createElement("input"); inp.type = "text"; inp.placeholder = "livre"; inp.value = escolhas[p] || "";
+      inp.maxLength = 30; inp.setAttribute("aria-label", "Quem leva: " + p);
+      inp.addEventListener("change", () => {
+        const v = inp.value.trim();
+        if (v) escolhas[p] = v; else delete escolhas[p];
+        gravar("ceia_escolhas", escolhas); desenharCardapio();
+      });
+      const seal = document.createElement("span"); seal.className = "seal"; seal.setAttribute("aria-hidden","true"); seal.textContent = "✓";
+      who.appendChild(inp); who.appendChild(seal);
+      row.appendChild(dish); row.appendChild(dots); row.appendChild(who);
+      g.appendChild(row);
+    });
+    lista.appendChild(g);
+  });
+  const feitos = Object.keys(escolhas).length;
+  const pct = Math.round(feitos / total * 100);
+  $("#barraPreench").style.width = pct + "%";
+  $("#barra").setAttribute("aria-valuenow", pct);
+  $("#pillCont").textContent = feitos + " de " + total;
+  $("#textoProgresso").textContent = feitos === total
+    ? "Mesa completa: todos os " + total + " itens têm dono."
+    : feitos + " de " + total + " itens já têm dono. Faltam " + (total - feitos) + ".";
+  aplicarFiltro();
+}
+function aplicarFiltro(){
+  const so = $("#soLivres").checked;
+  document.querySelectorAll(".row").forEach(r => r.classList.toggle("hide", so && r.classList.contains("taken")));
+}
+$("#soLivres").addEventListener("change", aplicarFiltro);
+$("#limparPratos").addEventListener("click", () => {
+  if (confirm("Apagar todas as escolhas deste aparelho?")) { escolhas = {}; gravar("ceia_escolhas", escolhas); desenharCardapio(); }
+});
+
+/* Amigo oculto */
+let pessoas = ler("ceia_pessoas", []);
+let sorteio = ler("ceia_sorteio", null);
+$("#evitar").checked = ler("ceia_evitar", true);
+
+const selCasa = $("#novaCasa");
+Object.keys(CASAS).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = CASAS[k]; selCasa.appendChild(o); });
+
+function aviso(t){ $("#msg").textContent = t || ""; }
+
+function salvarPessoas(){ gravar("ceia_pessoas", pessoas); }
+
+function desenharPessoas(){
+  const ul = $("#chips"); ul.innerHTML = "";
+  pessoas.forEach((p, idx) => {
+    const li = document.createElement("li"); li.className = "chip";
+    const nome = document.createElement("span"); nome.textContent = p.n;
+    li.appendChild(nome);
+    if (p.h) { const s = document.createElement("small"); s.textContent = CASAS[p.h]; li.appendChild(s); }
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "×"; b.setAttribute("aria-label", "Remover " + p.n);
+    b.addEventListener("click", () => {
+      pessoas.splice(idx, 1); salvarPessoas();
+      if (sorteio) { sorteio = null; gravar("ceia_sorteio", null); aviso("O sorteio anterior foi apagado porque a lista mudou. Sorteie de novo."); }
+      desenharTudo();
+    });
+    li.appendChild(b); ul.appendChild(li);
+  });
+  const n = pessoas.length;
+  $("#contagem").textContent = n === 0 ? "" : n + (n === 1 ? " pessoa na lista" : " pessoas na lista");
+  $("#btnSortear").disabled = n < 3;
+}
+
+$("#formAdd").addEventListener("submit", e => {
+  e.preventDefault();
+  const nome = $("#novoNome").value.trim();
+  if (!nome) { aviso("Digite um nome."); return; }
+  if (pessoas.some(p => p.n.toLowerCase() === nome.toLowerCase())) { aviso(nome + " já está na lista. Use outro nome, por exemplo com sobrenome."); return; }
+  pessoas.push({ n: nome, h: selCasa.value }); salvarPessoas();
+  if (sorteio) { sorteio = null; gravar("ceia_sorteio", null); aviso("O sorteio anterior foi apagado porque a lista mudou. Sorteie de novo."); } else aviso("");
+  $("#novoNome").value = ""; $("#novoNome").focus();
+  desenharTudo();
+});
+$("#evitar").addEventListener("change", e => gravar("ceia_evitar", e.target.checked));
+
+function embaralhar(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function calcular(ps, evitar){
+  const n = ps.length;
+  for (let t = 0; t < 6000; t++) {
+    const p = embaralhar([...Array(n).keys()]);
+    let ok = true;
+    for (let i = 0; i < n && ok; i++) {
+      if (p[i] === i) ok = false;
+      else if (evitar && ps[i].h && ps[i].h === ps[p[i]].h) ok = false;
+    }
+    if (ok) { const m = {}; ps.forEach((x, i) => m[x.n] = ps[p[i]].n); return m; }
+  }
+  return null;
+}
+
+$("#btnSortear").addEventListener("click", () => {
+  if (sorteio && !confirm("Já existe um sorteio. Sortear de novo apaga o resultado anterior. Continuar?")) return;
+  const r = calcular(pessoas, $("#evitar").checked);
+  if (!r) { aviso("Não deu para sortear com essas regras. Desmarque a regra das casas ou ajuste as casas das pessoas."); return; }
+  sorteio = r; gravar("ceia_sorteio", sorteio);
+  aviso("Sorteio feito com " + pessoas.length + " pessoas.");
+  desenharTudo();
+  $("#passo3").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* Links individuais */
+function enc(s){ const bytes = new TextEncoder().encode(s); let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function dec(t){ t = t.replace(/-/g,"+").replace(/_/g,"/"); while (t.length % 4) t += "="; const bin = atob(t); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
+function linkDe(a, b){ return location.href.split("#")[0] + "#presente=" + enc(JSON.stringify([a, b])); }
+
+function desenharResultados(){
+  const box = $("#resultados"); box.innerHTML = "";
+  $("#passo3").hidden = !sorteio;
+  if (!sorteio) return;
+  pessoas.forEach(p => {
+    const amigo = sorteio[p.n]; if (!amigo) return;
+    const row = document.createElement("div"); row.className = "res";
+    const nome = document.createElement("b"); nome.textContent = p.n; row.appendChild(nome);
+    const abrir = document.createElement("button"); abrir.type = "button"; abrir.className = "btn"; abrir.textContent = "Abrir aqui";
+    abrir.addEventListener("click", () => abrirPresente(p.n, amigo, false));
+    const copiar = document.createElement("button"); copiar.type = "button"; copiar.className = "btn ghost"; copiar.textContent = "Copiar link";
+    copiar.addEventListener("click", async () => {
+      const l = linkDe(p.n, amigo);
+      try { await navigator.clipboard.writeText(l); aviso("Link de " + p.n + " copiado."); } catch(e){ window.prompt("Copie o link de " + p.n + ":", l); }
+    });
+    const zap = document.createElement("button"); zap.type = "button"; zap.className = "btn ghost"; zap.textContent = "WhatsApp";
+    zap.addEventListener("click", () => {
+      const txt = "Oi, " + p.n + "! Seu amigo oculto da ceia está neste link. Só você deve abrir: " + linkDe(p.n, amigo);
+      window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
+    });
+    row.appendChild(abrir); row.appendChild(copiar); row.appendChild(zap);
+    box.appendChild(row);
+  });
+}
+
+function desenharTudo(){ desenharPessoas(); desenharResultados(); }
+
+/* Presente */
+let amigoAtual = "", modoSolo = false;
+function abrirPresente(a, b, solo){
+  amigoAtual = b; modoSolo = !!solo;
+  $("#stageNome").textContent = a + "!";
+  $("#gift").classList.remove("open");
+  $("#reveal").hidden = true;
+  $("#stageDica").hidden = false;
+  $("#fechar").textContent = solo ? "Ver a ceia" : "Fechar";
+  $("#stage").hidden = false;
+  document.body.classList.add("noscroll");
+  $("#stage").scrollTop = 0;
+  $("#gift").focus();
+}
+function confete(){
+  const g = $("#gift"), cores = ["#a1172b","#e3b24c","#f3d894","#2f9e6f","#ffffff"];
+  for (let i = 0; i < 30; i++) {
+    const c = document.createElement("i"); c.className = "confete";
+    c.style.background = cores[i % cores.length];
+    c.style.setProperty("--dx", (Math.random() * 360 - 180) + "px");
+    c.style.setProperty("--dy", (Math.random() * -240 - 20) + "px");
+    c.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+    g.appendChild(c); setTimeout(() => c.remove(), 1300);
+  }
+}
+$("#gift").addEventListener("click", () => {
+  const g = $("#gift");
+  if (g.classList.contains("open")) return;
+  g.classList.add("open"); g.setAttribute("aria-label", "Presente aberto");
+  $("#amigoNome").textContent = amigoAtual;
+  $("#stageDica").hidden = true;
+  confete();
+  setTimeout(() => { $("#reveal").hidden = false; }, 450);
+});
+function fecharPresente(){
+  $("#stage").hidden = true; document.body.classList.remove("noscroll");
+  $("#amigoNome").textContent = ""; amigoAtual = "";
+  if (modoSolo) { history.replaceState(null, "", location.pathname + location.search); modoSolo = false; }
+}
+$("#fechar").addEventListener("click", fecharPresente);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#stage").hidden) fecharPresente(); });
+
+function checarHash(){
+  const h = location.hash;
+  if (h.indexOf("#presente=") !== 0) return;
+  try {
+    const d = JSON.parse(dec(h.slice(10)));
+    if (Array.isArray(d) && typeof d[0] === "string" && typeof d[1] === "string") abrirPresente(d[0], d[1], true);
+  } catch(e){}
+}
+
+desenharCardapio();
+desenharTudo();
+checarHash();
+window.addEventListener("hashchange", checarHash);
+</script>
+</body>
+</html>
