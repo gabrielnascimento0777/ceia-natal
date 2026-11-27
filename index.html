@@ -124,6 +124,11 @@
   .res .btn{height:38px;padding:0 14px;font-size:.92rem}
   .sheet.red .note{color:#f3cfd2}
 
+  .btn.off{background:rgba(255,255,255,.12);color:rgba(255,255,255,.6);cursor:not-allowed}
+  .btn.off:hover{background:rgba(255,255,255,.12)}
+  @keyframes pisca{0%{box-shadow:0 0 0 0 rgba(227,178,76,.7)}100%{box-shadow:0 0 0 18px rgba(227,178,76,0)}}
+  .step.destaque{animation:pisca 1.2s ease-out 2;border-radius:var(--r-s)}
+
   /* Presente */
   .stage{position:fixed;inset:0;z-index:50;overflow:auto;background:radial-gradient(900px 500px at 50% 0%,#14563f 0%,transparent 70%),var(--pine-deep);color:#fff;text-align:center;padding:0 16px 40px}
   .stage h2{margin:24px 0 6px;font-family:var(--display);font-weight:400;font-size:clamp(2rem,7vw,3.2rem)}
@@ -165,6 +170,7 @@
     html{scroll-behavior:auto}
     .bar i,.gift .lid,.btn,.who input{transition:none}
     .tag{animation:none}
+    .step.destaque{animation:none}
     .confete{display:none}
   }
 </style>
@@ -237,7 +243,8 @@
       <div>
         <h3>Sortear</h3>
         <p>O sorteio nunca deixa alguém tirar a si mesmo. Precisa de pelo menos 3 pessoas.</p>
-        <button class="btn" id="btnSortear" type="button" disabled>Sortear agora</button>
+        <button class="btn off" id="btnSortear" type="button" aria-disabled="true">Sortear agora</button>
+        <p class="msg" id="msgSorteio" role="status" aria-live="polite"></p>
       </div>
     </div>
 
@@ -290,7 +297,7 @@ function gravar(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch
    Cole entre as aspas o endereço do seu banco, por exemplo:
    https://ceia-natal-default-rtdb.firebaseio.com
    Deixe vazio para funcionar só neste aparelho. */
-const DB = "";
+const DB = "https://ceia-natal-8d7e6-default-rtdb.firebaseio.com";
 const ONLINE = DB.trim() !== "";
 const BASE = DB.trim().replace(/\/+$/, "");
 
@@ -440,7 +447,8 @@ function desenharPessoas(){
   });
   const n = pessoas.length;
   $("#contagem").textContent = n === 0 ? "" : n + (n === 1 ? " pessoa na lista" : " pessoas na lista");
-  $("#btnSortear").disabled = n < 3;
+  $("#btnSortear").classList.toggle("off", n < 3);
+  $("#btnSortear").setAttribute("aria-disabled", n < 3 ? "true" : "false");
 }
 
 $("#formAdd").addEventListener("submit", e => {
@@ -470,14 +478,24 @@ function calcular(ps, evitar){
   return null;
 }
 
+function avisoSorteio(t){ $("#msgSorteio").textContent = t || ""; }
+
 $("#btnSortear").addEventListener("click", () => {
+  if (pessoas.length < 3) {
+    avisoSorteio("Faltam " + (3 - pessoas.length) + (3 - pessoas.length === 1 ? " pessoa" : " pessoas") + " na lista. Adicione os nomes no passo 1.");
+    $("#novoNome").focus();
+    return;
+  }
   if (sorteio && !confirm("Já existe um sorteio. Sortear de novo apaga o resultado anterior. Continuar?")) return;
   const r = calcular(pessoas, $("#evitar").checked);
-  if (!r) { aviso("Não deu para sortear com essas regras. Desmarque a regra das casas ou ajuste as casas das pessoas."); return; }
+  if (!r) { avisoSorteio("Não deu para sortear com essas regras. Desmarque a regra das casas ou ajuste a casa das pessoas."); return; }
   sorteio = r; gravar("ceia_sorteio", sorteio);
-  aviso("Sorteio feito com " + pessoas.length + " pessoas.");
+  aviso("");
   desenharTudo();
-  $("#passo3").scrollIntoView({ behavior: "smooth", block: "start" });
+  avisoSorteio("Sorteio feito com " + pessoas.length + " pessoas. Os resultados estão no passo 3, logo abaixo.");
+  const alvo = $("#passo3");
+  alvo.classList.remove("destaque"); void alvo.offsetWidth; alvo.classList.add("destaque");
+  alvo.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 /* Links individuais */
