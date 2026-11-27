@@ -203,8 +203,8 @@
 
     <div id="lista"></div>
 
-    <p class="note">As escolhas ficam salvas neste aparelho. Para todo mundo ver a mesma lista, use a tabela do documento compartilhado.</p>
-    <div class="small-actions"><button class="btn link" id="limparPratos" type="button">Apagar as escolhas deste aparelho</button></div>
+    <p class="note" id="notaLista" role="status" aria-live="polite"></p>
+    <div class="small-actions"><button class="btn link" id="limparPratos" type="button">Apagar todas as escolhas</button></div>
   </section>
 
   <section class="sheet red" id="amigo" aria-labelledby="t-amigo">
@@ -286,6 +286,15 @@ const $ = s => document.querySelector(s);
 function ler(k, p){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : p; } catch(e){ return p; } }
 function gravar(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 
+/* ====== LISTA COMPARTILHADA (Firebase Realtime Database) ======
+   Cole entre as aspas o endereço do seu banco, por exemplo:
+   https://ceia-natal-default-rtdb.firebaseio.com
+   Deixe vazio para funcionar só neste aparelho. */
+const DB = "";
+const ONLINE = DB.trim() !== "";
+const BASE = DB.trim().replace(/\/+$/, "");
+
+
 /* Guirlanda de luzinhas */
 function guirlanda(svg){
   const NS = "http://www.w3.org/2000/svg", cores = ["#a1172b","#e3b24c","#2f9e6f","#f3d894"];
@@ -326,7 +335,7 @@ function desenharCardapio(){
       inp.addEventListener("change", () => {
         const v = inp.value.trim();
         if (v) escolhas[p] = v; else delete escolhas[p];
-        gravar("ceia_escolhas", escolhas); desenharCardapio();
+        salvarEscolha(p, v); desenharCardapio();
       });
       const seal = document.createElement("span"); seal.className = "seal"; seal.setAttribute("aria-hidden","true"); seal.textContent = "✓";
       who.appendChild(inp); who.appendChild(seal);
@@ -345,13 +354,61 @@ function desenharCardapio(){
     : feitos + " de " + total + " itens já têm dono. Faltam " + (total - feitos) + ".";
   aplicarFiltro();
 }
+
+/* Sincronização das escolhas */
+const CHAVES = {}; (function(){ let n = 0; PRATOS.forEach(g => g[1].forEach(p => { CHAVES[p] = "p" + (n++); })); })();
+const POR_CHAVE = {}; Object.keys(CHAVES).forEach(p => { POR_CHAVE[CHAVES[p]] = p; });
+let pendentes = 0;
+
+function status(texto){ const el = $("#notaLista"); if (el) el.textContent = texto; }
+function textoStatus(ok){
+  if (!ONLINE) return "As escolhas ficam salvas só neste aparelho. Para todos verem a mesma lista, ligue o banco de dados (veja as instruções).";
+  return ok ? "Lista compartilhada: o que você escrever aparece para todos em poucos segundos."
+            : "Sem conexão com a lista compartilhada. O que você escrever agora pode não chegar aos outros.";
+}
+
+function salvarEscolha(prato, valor){
+  gravar("ceia_escolhas", escolhas);
+  if (!ONLINE) return;
+  pendentes++;
+  fetch(BASE + "/ceia/escolhas/" + CHAVES[prato] + ".json", {
+    method: valor ? "PUT" : "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: valor ? JSON.stringify(valor) : undefined
+  }).then(r => { if (!r.ok) throw new Error(r.status); status(textoStatus(true)); })
+    .catch(() => status(textoStatus(false)))
+    .finally(() => { pendentes--; });
+}
+
+async function buscar(){
+  if (!ONLINE || pendentes > 0) return;
+  try {
+    const r = await fetch(BASE + "/ceia/escolhas.json", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = (await r.json()) || {};
+    const novo = {};
+    Object.keys(d).forEach(k => { if (POR_CHAVE[k] && typeof d[k] === "string") novo[POR_CHAVE[k]] = d[k]; });
+    status(textoStatus(true));
+    const editando = document.activeElement && document.activeElement.matches && document.activeElement.matches(".who input");
+    if (!editando && pendentes === 0 && JSON.stringify(novo) !== JSON.stringify(escolhas)) {
+      escolhas = novo; gravar("ceia_escolhas", escolhas); desenharCardapio();
+    }
+  } catch(e){ status(textoStatus(false)); }
+}
+
 function aplicarFiltro(){
   const so = $("#soLivres").checked;
   document.querySelectorAll(".row").forEach(r => r.classList.toggle("hide", so && r.classList.contains("taken")));
 }
 $("#soLivres").addEventListener("change", aplicarFiltro);
 $("#limparPratos").addEventListener("click", () => {
-  if (confirm("Apagar todas as escolhas deste aparelho?")) { escolhas = {}; gravar("ceia_escolhas", escolhas); desenharCardapio(); }
+  const aviso = ONLINE ? "Isso apaga as escolhas de TODOS, em todos os aparelhos. Continuar?" : "Apagar todas as escolhas deste aparelho?";
+  if (!confirm(aviso)) return;
+  escolhas = {}; gravar("ceia_escolhas", escolhas); desenharCardapio();
+  if (ONLINE) {
+    pendentes++;
+    fetch(BASE + "/ceia/escolhas.json", { method: "DELETE" }).catch(() => status(textoStatus(false))).finally(() => { pendentes--; });
+  }
 });
 
 /* Amigo oculto */
@@ -507,6 +564,8 @@ function checarHash(){
 }
 
 desenharCardapio();
+status(textoStatus(true));
+if (ONLINE) { buscar(); setInterval(buscar, 5000); }
 desenharTudo();
 checarHash();
 window.addEventListener("hashchange", checarHash);
